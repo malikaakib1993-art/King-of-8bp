@@ -89,7 +89,7 @@ class Simulation(balls: List<PoolBall>, angleDegrees: Double, power: Double) {
         return if (i >= 0) Pt(x[i], y[i]) else null
     }
 
-    fun railHits(id: Int): Int = ids.indexOf(id).let { if (it >= 0) rails[it] else 0 }
+    fun railHits(id: Int): Int = ids.indexOf(id).let { if (it >= 0) rails[it] else 0 }\n\n    val totalRailHits: Int get() = rails.sum()
 
     fun advance(seconds: Double) {
         leftover += seconds
