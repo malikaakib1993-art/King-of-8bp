@@ -74,7 +74,16 @@ fun PracticeScreen(game: PracticeGame) {
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text("Offline practice", style = MaterialTheme.typography.headlineSmall, color = Color.White)
+            Text("KING OF 8 BP", style = MaterialTheme.typography.headlineSmall, color = Color.White)
+            Text("Turn: " + game.match.currentPlayer + "  •  " +
+                (game.match.groupOf(game.match.currentPlayer)?.name ?: "OPEN TABLE"),
+                color = Accent)
+            Text("Solids left: " + game.match.remainingSolids + "  •  Stripes left: " + game.match.remainingStripes,
+                color = Color.LightGray)
+            if (game.match.ballInHand) Text("BALL IN HAND: tap an empty place on the table to position cue ball",
+                color = Color(0xFFFFD54F))
+            if (game.match.outcome != com.example.eightballai.game.MatchOutcome.IN_PROGRESS)
+                Text("MATCH OVER — press Reset table for a new break", color = Accent)
             ChipRow(PracticeGame.Mode.entries, game.mode, { it.label }) { game.mode = it }
             Table(game, Modifier.align(Alignment.CenterHorizontally))
             Text(statusText(game), color = Accent, modifier = Modifier.testTag("status"))
@@ -101,7 +110,7 @@ fun PracticeScreen(game: PracticeGame) {
                 enabled = !game.moving,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = game::shoot, enabled = !game.moving) { Text("Shoot") }
+                Button(onClick = game::shoot, enabled = !game.moving && !game.match.ballInHand && game.match.outcome == com.example.eightballai.game.MatchOutcome.IN_PROGRESS) { Text("Shoot") }
                 OutlinedButton(onClick = game::reset) { Text("Reset table") }
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -127,7 +136,7 @@ fun PracticeScreen(game: PracticeGame) {
             }
 
             Text(
-                "Drag on the table to aim. Tap an empty spot to move the cue ball.",
+                "Drag on the table to aim. After a foul, tap an empty spot to place the cue ball. Reset starts a new break.",
                 color = Color.LightGray,
             )
         }
