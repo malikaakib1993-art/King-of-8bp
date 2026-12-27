@@ -44,6 +44,18 @@ class PracticeGame : ViewModel() {
         }
     }
 
+    /** Test/drill helper: load a deterministic table layout and shot settings. */
+    internal fun applyLayout(layout: List<PoolBall>, shotAngle: Double, shotPower: Double) = whenStill {
+        shot = null
+        moving = false
+        balls = layout.toList()
+        angle = normalise(shotAngle)
+        power = shotPower.coerceIn(MIN_POWER, 1.0)
+        match = MatchState()
+        message = "Custom practice layout."
+        refresh()
+    }
+
     fun reset() {
         shot = null; moving = false; balls = PoolTable.rack(); match = MatchState()
         angle = 0.0; message = match.lastMessage; refresh()
