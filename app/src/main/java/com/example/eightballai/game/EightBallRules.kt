@@ -67,7 +67,7 @@ object EightBallRules {
             BallGroup.STRIPES -> potStripes > 0
             null -> false
         }
-        val keepTurn = !foul && ownPotted
+        val keepTurn = !foul && if (state.isBreak) objectPots.isNotEmpty() else ownPotted
         val next = if (keepTurn) state.currentPlayer else state.currentPlayer.other()
         val message = when {
             foul && breakFoul -> "Break foul: no ball potted and fewer than four rails. Ball in hand."
