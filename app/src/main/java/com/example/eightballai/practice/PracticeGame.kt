@@ -101,10 +101,17 @@ class PracticeGame : ViewModel() {
         match = EightBallRules.resolve(match, result)
         val survivors = done.balls().filter { it.id != CUE_ID }
         balls = if (CUE_ID in done.potted) listOf(freeCueSpot(survivors)) + survivors else done.balls()
-        message = when (match.outcome) {
-            MatchOutcome.PLAYER_ONE_WINS -> "PLAYER 1 WINS! " + match.lastMessage
-            MatchOutcome.PLAYER_TWO_WINS -> "PLAYER 2 WINS! " + match.lastMessage
-            MatchOutcome.IN_PROGRESS -> match.lastMessage + if (done.potted.isNotEmpty()) "\nPotted: " + done.potted.joinToString() else ""
+        message = when {
+            CUE_ID in done.potted && EIGHT_ID in done.potted ->
+                "Scratch on the 8-ball. In a real game that is a loss."
+            CUE_ID in done.potted ->
+                "Scratch. " + match.lastMessage
+            match.outcome == MatchOutcome.PLAYER_ONE_WINS ->
+                "PLAYER 1 WINS! " + match.lastMessage
+            match.outcome == MatchOutcome.PLAYER_TWO_WINS ->
+                "PLAYER 2 WINS! " + match.lastMessage
+            else ->
+                match.lastMessage + if (done.potted.isNotEmpty()) "\nPotted: " + done.potted.joinToString() else ""
         }
         refresh()
     }
